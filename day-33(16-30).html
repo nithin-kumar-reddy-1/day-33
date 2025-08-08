@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Event Handling Tasks 16–30</title>
+  <style>
+    .box, .box2 {
+      width: 100px; height: 100px; background: lightblue; margin: 10px;
+    }
+    #img {
+      width: 100px;
+      transition: opacity 0.3s;
+    }
+    #dblBox {
+      width: 100px; height: 100px; background: orange;
+      transition: transform 0.3s;
+    }
+    #dblBox.large {
+      transform: scale(1.5);
+    }
+    .child {
+      padding: 10px; background: lightgreen; margin: 5px;
+    }
+    .parent {
+      padding: 10px; background: lightcoral;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Tasks 16–20 -->
+  <button id="clickBtn">Click Me</button><br><br>
+  <div id="hoverBox" class="box">Hover me</div><br>
+  <input id="textInput" placeholder="Type here"><br><br>
+  <button id="hiBtn">Say Hi</button><br><br>
+  <button id="onceBtn">Click Once</button><br><br>
+
+  <button class="multiBtn">Button A</button>
+  <button class="multiBtn">Button B</button>
+  <button class="multiBtn">Button C</button><br><br>
+
+  <!-- Tasks 21–25 -->
+  <div id="targetArea">
+    <button id="targetBtn">Nested Button</button>
+  </div><br>
+
+  <form id="testForm">
+    <input type="text" placeholder="Form input" required>
+    <button type="submit">Submit</button>
+  </form>
+  <p id="formMsg"></p><br>
+
+  <div class="parent" id="bubbleParent">
+    Parent
+    <div class="child">Child 1</div>
+    <div class="child">Child 2</div>
+  </div><br>
+
+  <!-- Tasks 26–30 -->
+  <select id="selectBox">
+    <option value="Option 1">Option 1</option>
+    <option value="Option 2">Option 2</option>
+  </select>
+  <p id="selectOutput"></p><br>
+
+  <button id="bgBtn">Change Background</button><br><br>
+
+  <input id="searchBox" placeholder="Live search" />
+  <p id="liveOutput"></p><br>
+
+  <img id="img" src="d1.jpeg" alt="Image" /><br><br>
+
+  <div id="dblBox"></div>
+
+  <script>
+    // Task 16
+    document.getElementById("clickBtn").addEventListener("click", () => {
+      console.log("Button clicked");
+    });
+
+    // Task 17
+    document.getElementById("hoverBox").addEventListener("mouseover", function () {
+      this.style.background = "lightgreen";
+    });
+    document.getElementById("hoverBox").addEventListener("mouseout", function () {
+      this.style.background = "lightblue";
+    });
+
+    // Task 18
+    document.getElementById("textInput").addEventListener("input", (e) => {
+      console.log("Typed:", e.target.value);
+    });
+
+    // Task 19
+    function sayHi() {
+      alert("Hi!");
+    }
+    document.getElementById("hiBtn").addEventListener("click", sayHi);
+
+    // Task 20
+    function handleOnceClick() {
+      alert("Only once!");
+      document.getElementById("onceBtn").removeEventListener("click", handleOnceClick);
+    }
+    document.getElementById("onceBtn").addEventListener("click", handleOnceClick);
+
+    // Task 21
+    const multiBtns = document.querySelectorAll(".multiBtn");
+    multiBtns.forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        console.log("Clicked:", e.target.textContent);
+      });
+    });
+
+    // Task 22
+    document.getElementById("targetArea").addEventListener("click", (event) => {
+      console.log("Target:", event.target);
+    });
+
+    // Task 23
+    document.getElementById("targetArea").addEventListener("click", (event) => {
+      console.log("currentTarget:", event.currentTarget);
+      console.log("event.target:", event.target);
+    });
+
+    // Task 24
+    document.getElementById("testForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      document.getElementById("formMsg").textContent = "Form submission prevented!";
+    });
+
+    // Task 25
+    const parent = document.getElementById("bubbleParent");
+    const children = parent.querySelectorAll(".child");
+
+    parent.addEventListener("click", () => {
+      alert("Parent clicked!");
+    });
+
+    children.forEach(child => {
+      child.addEventListener("click", (e) => {
+        alert(child.textContent + " clicked!");
+        e.stopPropagation();
+      });
+    });
+
+    // Task 26
+    document.getElementById("selectBox").onchange = function () {
+      document.getElementById("selectOutput").textContent = "Selected: " + this.value;
+    };
+
+    // Task 27
+    document.getElementById("bgBtn").onclick = function () {
+      document.body.style.background = "lightyellow";
+    };
+
+    // Task 28
+    document.getElementById("searchBox").oninput = function () {
+      document.getElementById("liveOutput").textContent = this.value;
+    };
+
+    // Task 29
+    const img = document.getElementById("img");
+    img.onmouseover = () => img.style.opacity = "0.5";
+    img.onmouseout = () => img.style.opacity = "1";
+
+    // Task 30
+    const dblBox = document.getElementById("dblBox");
+    dblBox.ondblclick = () => {
+      dblBox.classList.toggle("large");
+    };
+  </script>
+</body>
+</html>

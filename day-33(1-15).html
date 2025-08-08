@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DOM Create & Remove Tasks</title>
+  <style>
+    .card { border: 1px solid gray; padding: 10px; margin: 5px; }
+  </style>
+</head>
+<body>
+<h1>This is my Day 33 Web page</h1>
+
+  <h2>DOM Create & Remove Tasks</h2>
+
+  <!-- Targets for Appending -->
+  <ul id="todoList"></ul>
+  <div id="imgContainer"></div>
+  <div id="buttonContainer"></div>
+  <ul id="multiList"></ul>
+  <section id="sectionArea"></section>
+  <div class="card">Card 1</div>
+  <div class="card">Card 2</div>
+  <select id="dropdown"></select>
+  <table id="table" border="1"><tbody></tbody></table>
+
+  <!-- Targets for Removing -->
+  <p id="removeMe">Remove Me</p>
+  <div id="parent"><span id="child">Child</span></div>
+  <div class="card" id="deleteCard">Card to delete <button onclick="deleteCard()">Delete</button></div>
+  <ul id="doneList">
+    <li>Clean room</li>
+    <li>Wash dishes - done</li>
+    <li>Homework - done</li>
+    <li>Buy milk</li>
+  </ul>
+  <div id="containerToClear">
+    <p>Item 1</p>
+    <p>Item 2</p>
+  </div>
+  <button onclick="clearContainer()">Reset</button>
+
+  <script>
+    // 1. Create a new <p> element and log it
+    const newP = document.createElement('p');
+    newP.textContent = "I'm a new paragraph!";
+    console.log(newP);
+
+    // 2. Create a <div> with text and append to body
+    const newDiv = document.createElement('div');
+    newDiv.textContent = "Hello DOM";
+    document.body.appendChild(newDiv);
+
+    // 3. Create an <li> and append to ul#todoList
+    const li = document.createElement('li');
+    li.textContent = "New Task";
+    document.getElementById('todoList').appendChild(li);
+
+    // 4. Create <img>, set src, and append to container
+    const img = document.createElement('img');
+    img.setAttribute('src', '32-4.jpeg');
+    img.setAttribute('alt', 'Placeholder');
+    document.getElementById('imgContainer').appendChild(img);
+
+    // 5. Add <button> with text to a div
+    const btn = document.createElement('button');
+    btn.textContent = "Click Me";
+    document.getElementById('buttonContainer').appendChild(btn);
+
+    // 6. Append multiple <li> elements using a loop
+    const multiList = document.getElementById('multiList');
+    for (let i = 1; i <= 3; i++) {
+      const item = document.createElement('li');
+      item.textContent = `Item ${i}`;
+      multiList.appendChild(item);
+    }
+
+    // 7. Create <h3> and insert with append()
+    const h3 = document.createElement('h3');
+    h3.textContent = "Section Header";
+    document.getElementById('sectionArea').append(h3);
+
+    // 8. Append new paragraph inside all .card
+    const cards = document.querySelectorAll('.card');
+    cards.forEach(card => {
+      const p = document.createElement('p');
+      p.textContent = "This is inside a card.";
+      card.appendChild(p);
+    });
+
+    // 9. Add <option> to dropdown
+    const opt = document.createElement('option');
+    opt.value = "val1";
+    opt.textContent = "Option 1";
+    document.getElementById('dropdown').appendChild(opt);
+
+    // 10. Build table row with 3 cells
+    const row = document.createElement('tr');
+    for (let i = 1; i <= 3; i++) {
+      const td = document.createElement('td');
+      td.textContent = `Cell ${i}`;
+      row.appendChild(td);
+    }
+    document.querySelector('#table tbody').appendChild(row);
+
+    // 11. Select and remove a specific element
+    const removeEl = document.getElementById('removeMe');
+    removeEl.remove();
+
+    // 12. Remove child from parent
+    const parent = document.getElementById('parent');
+    const child = document.getElementById('child');
+    parent.removeChild(child);
+
+    // 13. Button to delete a card
+    function deleteCard() {
+      document.getElementById('deleteCard').remove();
+    }
+
+    // 14. Loop and remove <li> containing "done"
+    const doneList = document.querySelectorAll('#doneList li');
+    doneList.forEach(li => {
+      if (li.textContent.includes('done')) {
+        li.remove();
+      }
+    });
+
+    // 15. Reset button clears all elements
+    function clearContainer() {
+      document.getElementById('containerToClear').innerHTML = "";
+    }
+  </script>
+</body>
+</html>
